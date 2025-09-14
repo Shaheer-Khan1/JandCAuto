@@ -1,5 +1,6 @@
-import { Car, Facebook, Star, Phone, Mail, MapPin } from "lucide-react";
+import { Car, Facebook, Star, Phone, Mail, MapPin, Settings } from "lucide-react";
 import { SiGoogle, SiYelp } from "react-icons/si";
+import { Link } from "wouter";
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -99,6 +100,16 @@ export default function Footer() {
                   >
                     Contact
                   </button>
+                </li>
+                <li>
+                  <Link 
+                    href="/admin" 
+                    className="flex items-center space-x-1 text-gray-400 hover:text-accent transition-colors text-sm"
+                    data-testid="footer-link-admin"
+                  >
+                    <Settings className="h-3 w-3" />
+                    <span>Admin</span>
+                  </Link>
                 </li>
               </ul>
             </div>
