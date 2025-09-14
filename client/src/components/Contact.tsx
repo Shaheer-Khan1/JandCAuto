@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Phone, Mail, MapPin, Clock, Navigation } from "lucide-react";
 import { collection, addDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { insertContactInquirySchema, type InsertContactInquiry } from "@shared/schema";
+import { insertContactInquirySchema, type InsertContactInquiry } from "@/lib/schema";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -276,15 +276,35 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              {/* Google Maps Placeholder */}
+              {/* Google Maps */}
               <Card className="shadow-lg">
                 <CardContent className="p-4">
-                  <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
-                    <div className="text-center text-muted-foreground">
-                      <MapPin className="h-12 w-12 mx-auto mb-2" />
-                      <p>Google Maps Integration</p>
-                      <p className="text-sm">Interactive map with business location</p>
-                    </div>
+                  <h3 className="text-lg font-semibold text-foreground mb-4">Find Us</h3>
+                  <div className="aspect-video rounded-lg overflow-hidden">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368459418!3d40.71312997933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a23e28c1191%3A0x49f75d3281df052a!2s150%20Park%20Row%2C%20New%20York%2C%20NY%2010007!5e0!3m2!1sen!2sus!4v1635783456789!5m2!1sen!2sus"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="J&L Auto Service Location"
+                    />
+                  </div>
+                  <div className="mt-4 text-center">
+                    <p className="text-sm text-muted-foreground mb-2">
+                      123 Main Street, Anytown, ST 12345
+                    </p>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => window.open('https://maps.google.com/?q=123+Main+Street+Anytown+ST+12345', '_blank')}
+                      data-testid="button-open-maps"
+                    >
+                      <Navigation className="mr-2 h-4 w-4" />
+                      Open in Google Maps
+                    </Button>
                   </div>
                 </CardContent>
               </Card>

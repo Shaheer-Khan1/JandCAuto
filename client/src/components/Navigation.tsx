@@ -69,13 +69,6 @@ export default function Navigation() {
             >
               Get Quote
             </button>
-            <Link 
-              href="/admin" 
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              data-testid="link-admin"
-            >
-              Admin
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -127,13 +120,6 @@ export default function Navigation() {
               >
                 Contact
               </button>
-              <Link 
-                href="/admin" 
-                className="text-left text-sm text-muted-foreground hover:text-primary transition-colors"
-                data-testid="link-mobile-admin"
-              >
-                Admin Panel
-              </Link>
             </div>
           </div>
         )}

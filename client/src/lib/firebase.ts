@@ -4,11 +4,11 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "demo-api-key",
-  authDomain: `${import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project"}.firebaseapp.com`,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project",
-  storageBucket: `${import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project"}.firebasestorage.app`,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "demo-app-id",
+  apiKey: "AIzaSyDMvGXyjZDRC9RIPd7POTjurK3W6ctaeyM",
+  authDomain: "autoshop-4d255.firebaseapp.com",
+  projectId: "autoshop-4d255",
+  storageBucket: "autoshop-4d255.firebasestorage.app",
+  appId: "1:707054891085:web:b160de3c4fa1fdc8786c04",
 };
 
 const app = initializeApp(firebaseConfig);

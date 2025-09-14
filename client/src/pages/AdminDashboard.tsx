@@ -7,7 +7,7 @@ import { collection, addDoc, getDocs, deleteDoc, doc, orderBy, query } from "fir
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { auth, db, storage } from "@/lib/firebase";
-import { insertPostSchema, type InsertPost, type Post, type ContactInquiry } from "@shared/schema";
+import { insertPostSchema, type InsertPost, type Post, type ContactInquiry } from "@/lib/schema";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +33,7 @@ export default function AdminDashboard() {
     defaultValues: {
       title: "",
       description: "",
-      imageUrl: "",
+      imageUrl: undefined,
     },
   });
 
@@ -82,7 +82,8 @@ export default function AdminDashboard() {
       });
       form.reset();
     },
-    onError: () => {
+    onError: (error) => {
+      console.error("Error creating post:", error);
       toast({
         title: "Error",
         description: "Failed to create post. Please try again.",
@@ -136,15 +137,14 @@ export default function AdminDashboard() {
   };
 
   const onSubmit = (data: InsertPost) => {
-    if (!data.imageUrl) {
-      toast({
-        title: "Image required",
-        description: "Please upload an image for your post.",
-        variant: "destructive",
-      });
-      return;
-    }
-    createPostMutation.mutate(data);
+    console.log("Form submitted with data:", data);
+    // Clean up empty imageUrl and remove undefined values
+    const cleanedData = {
+      title: data.title,
+      description: data.description,
+      ...(data.imageUrl && data.imageUrl.trim() !== "" && { imageUrl: data.imageUrl })
+    };
+    createPostMutation.mutate(cleanedData);
   };
 
   const handleSignOut = async () => {
@@ -228,6 +228,11 @@ export default function AdminDashboard() {
                 <CardContent>
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                      {/* Debug: Show form state */}
+                      <div className="text-xs text-muted-foreground">
+                        Form valid: {form.formState.isValid ? "Yes" : "No"} | 
+                        Errors: {Object.keys(form.formState.errors).length}
+                      </div>
                       <FormField
                         control={form.control}
                         name="title"
@@ -266,7 +271,7 @@ export default function AdminDashboard() {
                       />
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Image</label>
+                        <label className="text-sm font-medium">Image (Optional)</label>
                         <div className="flex items-center space-x-2">
                           <input
                             ref={fileInputRef}

@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import type { Post } from "@shared/schema";
+import type { Post } from "@/lib/schema";
 
 export default function Gallery() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -96,12 +96,22 @@ export default function Gallery() {
             {/* Featured Gallery Carousel */}
             <div className="overflow-hidden rounded-xl mb-8">
               <div className="relative">
-                <img 
-                  src={posts[currentImageIndex]?.imageUrl || "https://images.unsplash.com/photo-1543730747-4f8b369de4e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600"} 
-                  alt={posts[currentImageIndex]?.title || "Gallery image"}
-                  className="w-full h-96 object-cover"
-                  data-testid="carousel-featured-image"
-                />
+                {posts[currentImageIndex]?.imageUrl ? (
+                  <img 
+                    src={posts[currentImageIndex].imageUrl} 
+                    alt={posts[currentImageIndex].title}
+                    className="w-full h-96 object-cover"
+                    data-testid="carousel-featured-image"
+                  />
+                ) : (
+                  <div className="w-full h-96 bg-muted flex items-center justify-center">
+                    <div className="text-center text-muted-foreground">
+                      <div className="text-6xl mb-4">🔧</div>
+                      <p className="text-lg font-medium">No Image Available</p>
+                      <p className="text-sm">{posts[currentImageIndex]?.title}</p>
+                    </div>
+                  </div>
+                )}
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
                   <h3 className="text-xl font-semibold mb-2" data-testid="carousel-title">
                     {posts[currentImageIndex]?.title || "Featured Work"}
@@ -139,11 +149,20 @@ export default function Gallery() {
                 onClick={() => setCurrentImageIndex(index)}
                 data-testid={`gallery-item-${index}`}
               >
-                <img 
-                  src={post.imageUrl} 
-                  alt={post.title}
-                  className="w-full h-48 object-cover"
-                />
+                {post.imageUrl ? (
+                  <img 
+                    src={post.imageUrl} 
+                    alt={post.title}
+                    className="w-full h-48 object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-48 bg-muted flex items-center justify-center">
+                    <div className="text-center text-muted-foreground">
+                      <div className="text-4xl mb-2">🔧</div>
+                      <p className="text-sm font-medium">No Image</p>
+                    </div>
+                  </div>
+                )}
                 <div className="p-4">
                   <h4 className="font-semibold text-foreground mb-2" data-testid={`gallery-title-${index}`}>
                     {post.title}
